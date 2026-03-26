@@ -1,0 +1,6 @@
+cd quantum-optimization-github-repo
+git init
+git add .
+git commit -m "Initial commit: 9-part quantum optimization report series"
+git remote add origin https://github.com/mark-thienpont/quantum-optimization.git
+git push -u origin main

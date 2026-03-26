@@ -1,0 +1,68 @@
+site_name: "Quantum & Classical Combinatorial Optimization"
+site_description: "An integrated report series covering 61 questions across quantum, quantum-inspired, and classical combinatorial optimization."
+site_author: "Mark Thienpont"
+
+docs_dir: reports
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - toc.follow
+  icon:
+    logo: material/atom-variant
+
+nav:
+  - Home:
+    - Global Summary: Global_Summary.md
+  - Part Reports:
+    - "Part 1 — Mathematical Foundations": Part1_Mathematical_Foundations.md
+    - "Part 2 — Problem Formulation & Encoding": Part2_Problem_Formulation_Encoding.md
+    - "Part 3 — QUBO Preprocessing & Matrix Methods": Part3_QUBO_Preprocessing.md
+    - "Part 4 — The Solver Landscape": Part4_The_Solver_Landscape.md
+    - "Part 5 — Benchmarking Methodology": Part5_Benchmarking_Methodology.md
+    - "Part 7 — Scaling & Decomposition": Part7_Scaling_Decomposition.md
+    - "Part 8 — The Quantum Optimization Ecosystem": Part8_Quantum_Ecosystem.md
+    - "Part 9 — Content & Communication Strategy": Part9_Communication_Strategy.md
+
+plugins:
+  - search:
+      lang: en
+
+markdown_extensions:
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.smartsymbols
+  - pymdownx.mark
+  - pymdownx.arithmatex:
+      generic: true
+
+copyright: "&copy; 2026 Mark Thienpont — delaware"
