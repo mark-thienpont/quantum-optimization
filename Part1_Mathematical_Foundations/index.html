@@ -1,0 +1,1492 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An integrated report series covering 61 questions across quantum, quantum-inspired, and classical combinatorial optimization.">
+      
+      
+        <meta name="author" content="Mark Thienpont">
+      
+      
+      
+        <link rel="prev" href="../Global_Summary/">
+      
+      
+        <link rel="next" href="../Part2_Problem_Formulation_Encoding/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Part 1 — Mathematical Foundations - Quantum & Classical Combinatorial Optimization</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-1-mathematical-foundations-complexity-theory" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantum &amp; Classical Combinatorial Optimization" class="md-header__button md-logo" aria-label="Quantum & Classical Combinatorial Optimization" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.36 2.64c1.64 0 3 1.36 3 3 0 1.65-1.36 3-3 3-1.65 0-3-1.35-3-3 0-.3.05-.58.14-.84-1.07-.51-2.25-.8-3.5-.8a8 8 0 0 0-8 8l.04.84-1.99.21L2 12A10 10 0 0 1 12 2c1.69 0 3.28.42 4.67 1.16.49-.33 1.07-.52 1.69-.52m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1c.56 0 1-.45 1-1 0-.56-.44-1-1-1M5.64 15.36c1.65 0 3 1.35 3 3 0 .3-.05.58-.14.84 1.07.51 2.25.8 3.5.8a8 8 0 0 0 8-8l-.04-.84 1.99-.21L22 12a10 10 0 0 1-10 10c-1.69 0-3.28-.42-4.67-1.16-.49.33-1.07.52-1.69.52-1.64 0-3-1.36-3-3 0-1.65 1.36-3 3-3m0 2c-.56 0-1 .45-1 1 0 .56.44 1 1 1a1 1 0 0 0 1-1 1 1 0 0 0-1-1M12 8a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum & Classical Combinatorial Optimization
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 1 — Mathematical Foundations
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Global_Summary/" class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Part Reports
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantum &amp; Classical Combinatorial Optimization" class="md-nav__button md-logo" aria-label="Quantum & Classical Combinatorial Optimization" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.36 2.64c1.64 0 3 1.36 3 3 0 1.65-1.36 3-3 3-1.65 0-3-1.35-3-3 0-.3.05-.58.14-.84-1.07-.51-2.25-.8-3.5-.8a8 8 0 0 0-8 8l.04.84-1.99.21L2 12A10 10 0 0 1 12 2c1.69 0 3.28.42 4.67 1.16.49-.33 1.07-.52 1.69-.52m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1c.56 0 1-.45 1-1 0-.56-.44-1-1-1M5.64 15.36c1.65 0 3 1.35 3 3 0 .3-.05.58-.14.84 1.07.51 2.25.8 3.5.8a8 8 0 0 0 8-8l-.04-.84 1.99-.21L22 12a10 10 0 0 1-10 10c-1.69 0-3.28-.42-4.67-1.16-.49.33-1.07.52-1.69.52-1.64 0-3-1.36-3-3 0-1.65 1.36-3 3-3m0 2c-.56 0-1 .45-1 1 0 .56.44 1 1 1a1 1 0 0 0 1-1 1 1 0 0 0-1-1M12 8a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4"/></svg>
+
+    </a>
+    Quantum & Classical Combinatorial Optimization
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Global_Summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Global Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — Mathematical Foundations
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — Mathematical Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terminology-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminology List
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Text
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Text">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-complete-landscape-of-mathematical-programming-paradigms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 — The Complete Landscape of Mathematical Programming Paradigms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-bqp-vs-np-the-complexity-theoretic-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 — BQP vs NP: The Complexity-Theoretic Relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-instance-specific-vs-worst-case-quantum-advantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 — Instance-Specific vs Worst-Case Quantum Advantage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-five-theoretical-barriers-to-gate-based-quantum-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 — Five Theoretical Barriers to Gate-Based Quantum Optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-the-lp-relaxation-gap-as-primary-predictor-of-milp-difficulty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 — The LP Relaxation Gap as Primary Predictor of MILP Difficulty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-pre-estimating-tractability-the-five-minute-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 — Pre-Estimating Tractability: The Five-Minute Test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference List
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part2_Problem_Formulation_Encoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — Problem Formulation & Encoding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part3_QUBO_Preprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — QUBO Preprocessing & Matrix Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part4_The_Solver_Landscape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 — The Solver Landscape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part5_Benchmarking_Methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 — Benchmarking Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part7_Scaling_Decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7 — Scaling & Decomposition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part8_Quantum_Ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 8 — The Quantum Optimization Ecosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part9_Communication_Strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 9 — Content & Communication Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terminology-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminology List
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Text
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Text">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-complete-landscape-of-mathematical-programming-paradigms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 — The Complete Landscape of Mathematical Programming Paradigms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-bqp-vs-np-the-complexity-theoretic-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 — BQP vs NP: The Complexity-Theoretic Relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-instance-specific-vs-worst-case-quantum-advantage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 — Instance-Specific vs Worst-Case Quantum Advantage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-five-theoretical-barriers-to-gate-based-quantum-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 — Five Theoretical Barriers to Gate-Based Quantum Optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-the-lp-relaxation-gap-as-primary-predictor-of-milp-difficulty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 — The LP Relaxation Gap as Primary Predictor of MILP Difficulty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-pre-estimating-tractability-the-five-minute-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 — Pre-Estimating Tractability: The Five-Minute Test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference List
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-1-mathematical-foundations-complexity-theory">Part 1 — Mathematical Foundations &amp; Complexity Theory<a class="headerlink" href="#part-1-mathematical-foundations-complexity-theory" title="Permanent link">&para;</a></h1>
+<p><strong>Quantum &amp; Classical Combinatorial Optimization — Integrated Report Series</strong></p>
+<p><strong>Author:</strong> Mark Thienpont
+<strong>Date:</strong> March 2026
+<strong>Scope:</strong> The theoretical underpinnings and limits that govern everything else in combinatorial optimization — from the hierarchy of mathematical programming paradigms to the complexity-theoretic barriers facing quantum approaches.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Executive Summary</li>
+<li>Terminology List</li>
+<li>Main Text</li>
+<li>1.1 — The Complete Landscape of Mathematical Programming Paradigms</li>
+<li>1.2 — BQP vs NP: The Complexity-Theoretic Relationship</li>
+<li>1.3 — Instance-Specific vs Worst-Case Quantum Advantage</li>
+<li>1.4 — Five Theoretical Barriers to Gate-Based Quantum Optimization</li>
+<li>1.5 — The LP Relaxation Gap as Primary Predictor of MILP Difficulty</li>
+<li>1.6 — Pre-Estimating Tractability: The Five-Minute Test</li>
+<li>Reference List</li>
+</ol>
+<hr />
+<h2 id="executive-summary">Executive Summary<a class="headerlink" href="#executive-summary" title="Permanent link">&para;</a></h2>
+<p>This report establishes the mathematical and complexity-theoretic foundations upon which all subsequent parts of this series rest. Six questions are addressed, moving from the broadest landscape of optimization paradigms to the practical question of whether a given problem instance is likely to be tractable.</p>
+<p>The landscape of mathematical programming encompasses over twenty distinct paradigms, from Linear Programming through to tensor network optimization, each suited to different structural characteristics of optimization problems [1, 2, 3]. These paradigms are not alternatives in a simple sense — they form a nested hierarchy of increasing generality and computational cost, and the most powerful modern solvers combine multiple paradigms rather than relying on any single one [4, 5, 6].</p>
+<p>The complexity-theoretic relationship between quantum computing and NP-hard optimization is unambiguous in its high-level implications: the widely held conjecture that NP ⊄ BQP means quantum computers are not expected to efficiently solve NP-complete problems in general [7, 8, 9]. This does not rule out instance-specific or heuristic advantages, but it places a firm ceiling on the theoretical promise of quantum optimization. As of early 2026, no quantum computer has demonstrated a practically relevant speedup over best-in-class classical methods for any real-world optimization problem [10, 11, 12].</p>
+<p>Gate-based quantum optimization faces five well-characterised theoretical barriers: barren plateaus in variational landscapes [13, 14], the Overlap Gap Property for random combinatorial instances [15], the noise–depth trade-off on NISQ hardware [16, 17], classical simulability at current circuit scales [18], and the absence of fault-tolerant hardware [19, 20]. These barriers are not merely engineering challenges — several reflect fundamental mathematical limitations that no hardware improvement alone can overcome.</p>
+<p>The LP relaxation gap remains the single most important practical predictor of MILP difficulty, determining how effectively branch-and-bound can prune the search tree [2, 3, 21]. However, it is not a universal indicator: model symmetry, constraint density, and coefficient structure also play critical roles [21, 22]. For practitioners, a set of quick heuristic indicators — the "Five-Minute Test" — can distinguish likely-tractable from likely-intractable instances before committing to solver implementation.</p>
+<p>The cross-cutting principle threaded through this entire Part is that no demonstrated quantum advantage exists for optimization as of early 2026 (Cross-cutting principle 3), and that designing classically while preparing for quantum remains the strategically sound posture (Cross-cutting principle 8).</p>
+<hr />
+<h2 id="terminology-list">Terminology List<a class="headerlink" href="#terminology-list" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Answer Set Programming (ASP)</strong></td>
+<td>A declarative logic programming paradigm using stable models and negation-as-failure for nonmonotonic reasoning.</td>
+</tr>
+<tr>
+<td><strong>Approximation ratio</strong></td>
+<td>The ratio of a heuristic solution's objective value to the true optimum, used to measure solution quality for NP-hard problems [23].</td>
+</tr>
+<tr>
+<td><strong>Barren plateau</strong></td>
+<td>A phenomenon in variational quantum algorithms where cost function gradients vanish exponentially with system size, rendering classical parameter optimization intractable [13, 14].</td>
+</tr>
+<tr>
+<td><strong>Big-M linearisation</strong></td>
+<td>A technique for encoding logical constraints (if-then, either-or) in MILP by introducing a large constant M; produces weak LP relaxations.</td>
+</tr>
+<tr>
+<td><strong>Bilevel programming</strong></td>
+<td>Optimisation with a nested inner problem (follower) within an outer problem (leader), modelling Stackelberg games and mechanism design.</td>
+</tr>
+<tr>
+<td><strong>Bond dimension</strong></td>
+<td>In tensor network methods, the parameter controlling the amount of information (entanglement) flowing between adjacent tensors; higher values increase accuracy but also computational cost.</td>
+</tr>
+<tr>
+<td><strong>BQP (Bounded-Error Quantum Polynomial Time)</strong></td>
+<td>The complexity class of decision problems solvable by a quantum computer in polynomial time with error probability ≤ &#8531; [7, 8].</td>
+</tr>
+<tr>
+<td><strong>Branch-and-bound</strong></td>
+<td>The fundamental algorithm for solving MILPs: recursively partitions the feasible region by branching on fractional variables and prunes subproblems using LP relaxation bounds [2, 3].</td>
+</tr>
+<tr>
+<td><strong>Branch-and-cut</strong></td>
+<td>Branch-and-bound enhanced with cutting planes that tighten the LP relaxation at each node of the search tree [3].</td>
+</tr>
+<tr>
+<td><strong>Branch-and-price</strong></td>
+<td>Branch-and-bound combined with column generation for problems with block-diagonal structure.</td>
+</tr>
+<tr>
+<td><strong>CDCL (Conflict-Driven Clause Learning)</strong></td>
+<td>The algorithmic paradigm underlying modern SAT solvers, using conflict analysis and non-chronological backjumping.</td>
+</tr>
+<tr>
+<td><strong>Classical simulability</strong></td>
+<td>The property that a quantum circuit's output can be efficiently reproduced by classical computation, negating any quantum advantage [18].</td>
+</tr>
+<tr>
+<td><strong>Column generation</strong></td>
+<td>A technique for solving large-scale LPs/MILPs where the full set of variables is exponentially large; generates promising variables (columns) on demand.</td>
+</tr>
+<tr>
+<td><strong>Constraint Programming (CP)</strong></td>
+<td>A paradigm using domain-based reasoning and global constraints (allDifferent, cumulative, circuit) to solve combinatorial problems directly in the discrete domain [4, 5].</td>
+</tr>
+<tr>
+<td><strong>Convex optimisation</strong></td>
+<td>Optimisation where the objective is convex and the feasible region is a convex set, guaranteeing any local optimum is the global optimum.</td>
+</tr>
+<tr>
+<td><strong>CP-SAT</strong></td>
+<td>Google's hybrid solver combining Constraint Programming propagation, SAT-style conflict-driven clause learning, and LP relaxation; gold medallist at MiniZinc Challenge 2018–2025 [4, 5, 6].</td>
+</tr>
+<tr>
+<td><strong>Cutting plane</strong></td>
+<td>A valid linear inequality added to tighten the LP relaxation of a MILP without removing any integer-feasible point [3].</td>
+</tr>
+<tr>
+<td><strong>Dantzig-Wolfe decomposition</strong></td>
+<td>A reformulation technique exploiting block-diagonal structure by replacing original variables with convex combinations of subproblem extreme points.</td>
+</tr>
+<tr>
+<td><strong>Derivative-free optimisation</strong></td>
+<td>Methods for optimising functions where no gradient information is available (black-box functions, simulation outputs).</td>
+</tr>
+<tr>
+<td><strong>Distributionally Robust Optimisation (DRO)</strong></td>
+<td>Optimisation against the worst-case probability distribution within an ambiguity set; bridges stochastic and robust optimisation.</td>
+</tr>
+<tr>
+<td><strong>Dynamic Programming (DP)</strong></td>
+<td>An algorithmic paradigm that decomposes problems into overlapping sub-problems, solving each once and caching results.</td>
+</tr>
+<tr>
+<td><strong>Fault-tolerant quantum computing</strong></td>
+<td>Quantum computation using quantum error correction to suppress errors below threshold, enabling arbitrarily long computations; not yet achieved at useful scale [19, 20].</td>
+</tr>
+<tr>
+<td><strong>Global constraint</strong></td>
+<td>A high-level constraint in CP that captures complex combinatorial structure with specialised propagation algorithms (e.g., allDifferent, cumulative).</td>
+</tr>
+<tr>
+<td><strong>Grover's algorithm</strong></td>
+<td>A quantum search algorithm providing a quadratic speedup (√N vs N) for unstructured search; insufficient to place NP-complete problems in BQP [7, 8].</td>
+</tr>
+<tr>
+<td><strong>Integrality gap</strong></td>
+<td>The ratio between the optimal integer solution and the optimal LP relaxation solution; a measure of relaxation tightness [21, 24].</td>
+</tr>
+<tr>
+<td><strong>Ising model</strong></td>
+<td>A physics model of interacting binary spins (σ ∈ {-1, +1}) with Hamiltonian H(σ) = Σ Jᵢⱼσᵢσⱼ + Σ hᵢσᵢ; mathematically equivalent to QUBO [25, 26].</td>
+</tr>
+<tr>
+<td><strong>Lazy Clause Generation (LCG)</strong></td>
+<td>A technique used in CP-SAT where every constraint propagation failure is recorded as a learned clause, combining CP and SAT reasoning [4, 27].</td>
+</tr>
+<tr>
+<td><strong>LP relaxation</strong></td>
+<td>The linear programming problem obtained by removing integrality constraints from a MILP; provides bounds for branch-and-bound [2, 3, 21].</td>
+</tr>
+<tr>
+<td><strong>Matrix Product State (MPS)</strong></td>
+<td>A tensor network ansatz representing quantum states as a chain of small tensors; the foundation for tensor network optimisation methods.</td>
+</tr>
+<tr>
+<td><strong>MILP (Mixed-Integer Linear Programming)</strong></td>
+<td>Optimisation with a linear objective and constraints where some variables must take integer values; NP-hard in general [2, 3].</td>
+</tr>
+<tr>
+<td><strong>MINLP (Mixed-Integer Nonlinear Programming)</strong></td>
+<td>MILP with nonlinear objective or constraints; the most general standard optimisation class.</td>
+</tr>
+<tr>
+<td><strong>NISQ (Noisy Intermediate-Scale Quantum)</strong></td>
+<td>The current era of quantum devices with 50–1,000+ qubits but without fault tolerance, subject to noise and decoherence [16, 17].</td>
+</tr>
+<tr>
+<td><strong>NP-hard</strong></td>
+<td>A complexity class of problems at least as hard as the hardest problems in NP; no known polynomial-time algorithm exists for any NP-hard problem [7].</td>
+</tr>
+<tr>
+<td><strong>Overlap Gap Property (OGP)</strong></td>
+<td>A structural property of certain random optimisation problems implying that stable algorithms (including QAOA at bounded depth) cannot find near-optimal solutions [15].</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>The complexity class of decision problems solvable by a deterministic Turing machine in polynomial time [7].</td>
+</tr>
+<tr>
+<td><strong>Penalty term</strong></td>
+<td>In QUBO formulation, a term added to the objective to encode constraints; requires careful tuning of the penalty coefficient λ [25, 26].</td>
+</tr>
+<tr>
+<td><strong>Positive semidefinite (PSD)</strong></td>
+<td>A matrix property (all eigenvalues ≥ 0) required for convexity of quadratic objectives; central to QP and SDP.</td>
+</tr>
+<tr>
+<td><strong>PUBO/HUBO</strong></td>
+<td>Polynomial/Higher-Order Unconstrained Binary Optimisation; extends QUBO to polynomial terms of degree ≥ 3, typically requiring quadratisation for hardware execution [25, 26].</td>
+</tr>
+<tr>
+<td><strong>QAOA (Quantum Approximate Optimization Algorithm)</strong></td>
+<td>A hybrid quantum-classical variational algorithm using alternating cost and mixer unitaries with classically optimised parameters [28].</td>
+</tr>
+<tr>
+<td><strong>QMA (Quantum Merlin-Arthur)</strong></td>
+<td>The quantum analogue of NP; the class of problems verifiable by a quantum computer given a quantum proof [7].</td>
+</tr>
+<tr>
+<td><strong>QUBO (Quadratic Unconstrained Binary Optimisation)</strong></td>
+<td>Minimisation of xᵀQx over binary variables x ∈ {0,1}ⁿ; the native input format for quantum annealers and quantum-inspired hardware [25, 26].</td>
+</tr>
+<tr>
+<td><strong>Quadratic Programming (QP)</strong></td>
+<td>Optimisation with a quadratic objective and linear constraints; polynomial-time solvable when convex.</td>
+</tr>
+<tr>
+<td><strong>Quadratisation</strong></td>
+<td>The process of reducing higher-order (PUBO/HUBO) terms to quadratic (QUBO) by introducing auxiliary variables [25].</td>
+</tr>
+<tr>
+<td><strong>Quantum annealing</strong></td>
+<td>A specialised quantum computing approach that finds low-energy states by slowly evolving a quantum system from an easy-to-prepare initial state to one encoding the optimisation problem [26, 29].</td>
+</tr>
+<tr>
+<td><strong>Quantum tunnelling</strong></td>
+<td>A quantum mechanical phenomenon allowing a system to traverse energy barriers that classical thermal fluctuations cannot efficiently overcome [26, 29].</td>
+</tr>
+<tr>
+<td><strong>Robust optimisation</strong></td>
+<td>Optimisation guaranteeing feasibility for all realisations of uncertain parameters within a defined uncertainty set.</td>
+</tr>
+<tr>
+<td><strong>SAT (Boolean Satisfiability)</strong></td>
+<td>The problem of determining whether a Boolean formula in conjunctive normal form is satisfiable; the canonical NP-complete problem.</td>
+</tr>
+<tr>
+<td><strong>SDP (Semidefinite Programming)</strong></td>
+<td>Optimisation over positive semidefinite matrices; provides the strongest polynomial-time relaxations for many NP-hard combinatorial problems [30].</td>
+</tr>
+<tr>
+<td><strong>SOCP (Second-Order Cone Programming)</strong></td>
+<td>Optimisation with second-order cone constraints (Euclidean norm bounds); more general than QP, less general than SDP.</td>
+</tr>
+<tr>
+<td><strong>Stochastic programming</strong></td>
+<td>Optimisation under uncertainty described by probability distributions, typically in a two-stage (here-and-now / wait-and-see) framework.</td>
+</tr>
+<tr>
+<td><strong>Tensor network</strong></td>
+<td>A structured decomposition of high-dimensional tensors as networks of smaller tensors; used for quantum state representation and classical simulation of quantum algorithms.</td>
+</tr>
+<tr>
+<td><strong>Totally unimodular (TU)</strong></td>
+<td>A matrix property ensuring LP relaxations automatically yield integer solutions; characteristic of network flow problems.</td>
+</tr>
+<tr>
+<td><strong>VQE (Variational Quantum Eigensolver)</strong></td>
+<td>A generalisation of QAOA with flexible circuit architecture; originally designed for quantum chemistry applications.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="main-text">Main Text<a class="headerlink" href="#main-text" title="Permanent link">&para;</a></h2>
+<h3 id="11-the-complete-landscape-of-mathematical-programming-paradigms">1.1 — The Complete Landscape of Mathematical Programming Paradigms<a class="headerlink" href="#11-the-complete-landscape-of-mathematical-programming-paradigms" title="Permanent link">&para;</a></h3>
+<p>The field of mathematical optimisation encompasses over twenty distinct paradigms, each bringing a different lens to the problem of finding the best solution from a set of alternatives subject to constraints. Understanding this landscape is essential because the choice of paradigm is often more consequential than the choice of solver — a problem formulated in the wrong paradigm may be intractable, while the same problem in the right paradigm may be trivial.</p>
+<p><strong>The continuous hierarchy.</strong> Continuous optimisation paradigms form a nested hierarchy of increasing generality and computational cost. Linear Programming (LP), introduced by Dantzig in 1947 [1], minimises a linear objective subject to linear constraints and is solvable in polynomial time; modern solvers handle problems with millions of variables routinely [2, 3]. Quadratic Programming (QP) extends LP by allowing a quadratic objective while keeping constraints linear; when the quadratic term is convex (positive semidefinite), the problem has a unique global optimum solvable in polynomial time. The Markowitz mean-variance portfolio model is the canonical QP application. Second-Order Cone Programming (SOCP) further generalises QP by allowing constraints on Euclidean norms, capturing robust design and distance optimisation problems. At the apex of the convex hierarchy sits Semidefinite Programming (SDP), which optimises over positive semidefinite matrices and provides the best known polynomial-time approximations for many NP-hard problems — notably the Goemans-Williamson 0.878-approximation for Max-Cut [30]. However, SDP's practical scalability is limited to matrix dimensions of roughly 5,000–10,000 due to the cost of interior-point methods.</p>
+<p>The golden rule is to use the simplest paradigm that captures the problem's structure, because simpler paradigms have faster, more reliable solvers.</p>
+<p><strong>Discrete and integer optimisation.</strong> When decisions must be binary, integer-valued, or chosen from a finite set, the problem enters NP-hard territory. Mixed-Integer Linear Programming (MILP) is the most widely used paradigm in operations research and industry, combining linear constraints with integrality requirements on some variables [2, 3]. MILP solver speed has improved by a factor of approximately 2,000,000× since 1991, combining hardware and algorithmic gains [2, 31]. A recent 50-year retrospective by Wolsey et al. (2024) provides a comprehensive survey of these advances in cuts, heuristics, decomposition, and solver architecture [3]. Set covering, packing, and partitioning problems are technically MILP special cases but are important enough to warrant separate treatment — their binary incidence structure is exploited by column generation and branch-and-price algorithms. Network flow problems enjoy a remarkable structural property: their constraint matrices are totally unimodular, meaning LP relaxations automatically yield integer solutions, and dedicated network simplex algorithms solve them 10–100× faster than general LP.</p>
+<p><strong>Constraint and logic-based paradigms.</strong> When problems are dominated by logical rules and complex combinatorial structures, Constraint Programming (CP) often outperforms MILP dramatically [4, 5]. CP works directly in the discrete domain using global constraints with specialised propagation algorithms. Google's CP-SAT, the leading open-source hybrid solver, blends CP, SAT-style conflict-driven clause learning via Lazy Clause Generation [27], and LP relaxation, winning gold at the MiniZinc Challenge from 2018 through 2025 [5, 6]. Boolean Satisfiability (SAT) and its optimisation extension MAX-SAT are solved by modern CDCL solvers handling formulas with millions of variables. Satisfiability Modulo Theories (SMT) extends SAT with richer mathematical theories, while Answer Set Programming (ASP) handles nonmonotonic reasoning through stable models.</p>
+<p><strong>Binary and physics-inspired paradigms.</strong> QUBO minimises xᵀQx over binary variables by absorbing all constraints into penalty terms — this is the native language of quantum annealers and quantum-inspired hardware [25, 26]. The Ising model is mathematically equivalent via the substitution x = (σ+1)/2 [25, 26]. PUBO/HUBO extends QUBO to higher-order polynomial terms, typically requiring quadratisation for hardware execution [25]. Gate-based quantum optimisation operates through QAOA [28] and VQE, both variational algorithms with classically optimised parameters. Tensor network methods use Matrix Product States to represent and solve combinatorial problems on classical hardware, with bond dimension controlling the accuracy–cost trade-off.</p>
+<p><strong>Optimisation under uncertainty.</strong> Stochastic programming optimises decisions under probabilistic uncertainty using scenario-based two-stage models. Robust optimisation guarantees worst-case feasibility without requiring probability distributions; distributionally robust optimisation (DRO) bridges the two by optimising against worst-case distributions within an ambiguity set.</p>
+<p><strong>Advanced paradigms.</strong> Multi-objective optimisation finds Pareto-optimal sets trading off conflicting objectives. Bilevel programming nests an inner optimisation within an outer one, modelling Stackelberg games. Tensor network optimisation, Sum-of-Squares hierarchies, and derivative-free methods round out the landscape.</p>
+<p><strong>Paradigm relationships.</strong> The paradigms are not isolated alternatives but form a web of relationships. LP is the foundation: every MILP solver uses LP relaxation internally [2, 3]. SDP provides the best relaxations for many NP-hard combinatorial problems [30]. QUBO is NP-hard universal — any problem in NP can be encoded as QUBO — but this universality comes at the cost of destroying exploitable structure (see Part 2 for the full analysis) [25, 26]. The most powerful modern approaches combine paradigms: CP-SAT integrates CP, SAT, and LP [4, 5]; Logic-Based Benders Decomposition combines MILP masters with CP subproblems, achieving 1,000× speedups on planning-and-scheduling problems [32]; and commercial multi-paradigm solvers like D-Wave Stride, Hexaly, and Quantagonia internally orchestrate across multiple paradigms [33, 34, 35].</p>
+<p>The emerging category of commercial multi-paradigm solvers represents a new frontier. Hexaly claims fully automatic cross-paradigm selection across spatial branch-and-bound, simplex, constraint propagation, decision diagrams, and metaheuristics. D-Wave's Stride fuses quantum annealing with classical MILP and nonlinear programming [33, 34]. Quantagonia's HybridSolver coordinates classical heuristics, branch-and-bound, and quantum modules within an MIP-oriented framework [35]. However, fully automatic cross-paradigm orchestration — a meta-solver that analyses an arbitrary problem and selects the best paradigm — remains an estimated 10+ years away due to three structural barriers: the reformulation wall (switching between paradigms is not lossless or automatable), the feature generalisation ceiling (a 2025 study by Cenikj et al. demonstrated that no tested feature-based selection model outperformed a single-best-solver baseline on out-of-distribution data [36]), and the absence of cross-paradigm benchmarks [37].</p>
+<h3 id="12-bqp-vs-np-the-complexity-theoretic-relationship">1.2 — BQP vs NP: The Complexity-Theoretic Relationship<a class="headerlink" href="#12-bqp-vs-np-the-complexity-theoretic-relationship" title="Permanent link">&para;</a></h3>
+<p>The relationship between quantum computing and NP-hard optimisation is one of the most important questions in theoretical computer science, and its implications for the field of quantum optimisation are often misunderstood or oversimplified.</p>
+<p><strong>The key classes.</strong> BQP (Bounded-Error Quantum Polynomial Time) is the class of decision problems solvable by a quantum computer in polynomial time with error probability at most &#8531; — the quantum analogue of the classical class BPP [7, 8]. NP is the class of problems whose solutions can be verified in polynomial time by a deterministic machine. The known containment relationships are P ⊆ BPP ⊆ BQP ⊆ AWPP ⊆ PP ⊆ PSPACE [7, 8]. Crucially, NP ⊄ BQP is widely conjectured — that is, quantum computers are not believed to be able to efficiently solve all NP problems [7, 8, 9].</p>
+<p><strong>Oracle evidence.</strong> The strongest formal evidence supporting this conjecture comes from oracle separations. Bennett et al. (1997) showed that there exists an oracle A such that NPᴬ ⊄ BQPᴬ — informally, a quantum computer cannot find a needle in an exponentially large haystack in polynomial time [9]. This formalises a critically important principle: a quantum computer can only solve a given search problem efficiently if it can exploit that problem's structure [9]. Watrous (2008) in his comprehensive survey noted that there is "little hope and no indication whatsoever" that NP-complete problems have sufficient structure for efficient quantum solution [8].</p>
+<p><strong>The Raz-Tal result.</strong> In 2018, Raz and Tal proved that relative to a random oracle, BQP is not contained in the polynomial hierarchy (PH) [38]. This demonstrates that quantum computers can solve problems outside the entire polynomial hierarchy — but provides no evidence that these capabilities extend to NP-complete problems. The relationship between BQP and NP remains formally open, but the consensus is strongly against containment [7, 8].</p>
+<p><strong>Implications for optimisation.</strong> Since QUBO is NP-hard [25] and the general class of NP-hard problems is believed to lie outside BQP, quantum computers are not expected to provide exponential speedups for arbitrary QUBO instances. Grover's algorithm provides at most a quadratic speedup (√N vs N) for unstructured search [7, 8], which is provably optimal for oracle models. Given that quantum gates are approximately 10⁶× slower than classical CPU operations [10], the quadratic speedup is insufficient to overcome the gate-speed disadvantage for problems where classical heuristics are well-tuned [10, 11].</p>
+<p>This theoretical picture is consistent with the empirical record: as of early 2026, no quantum approach — whether quantum annealing, QAOA, or hybrid — has demonstrated a sustained, commercially relevant speedup over best-in-class classical methods for any real-world combinatorial optimisation problem [10, 11, 12]. The D-Wave quantum advantage claim of March 2025 (King et al., Science) pertains to quantum simulation of spin glass dynamics, not to combinatorial optimisation [39].</p>
+<h3 id="13-instance-specific-vs-worst-case-quantum-advantage">1.3 — Instance-Specific vs Worst-Case Quantum Advantage<a class="headerlink" href="#13-instance-specific-vs-worst-case-quantum-advantage" title="Permanent link">&para;</a></h3>
+<p>The complexity-theoretic framework described in Section 1.2 governs worst-case behaviour — it says nothing about whether quantum methods can offer heuristic value on specific problem instances with favourable structural properties. This distinction is critical for practitioners evaluating quantum approaches.</p>
+<p><strong>Quantum advantage is instance-specific, not problem-class-wide.</strong> A February 2026 study by Muramatsu et al. introduced a gradient variance framework for predicting when quantum annealing outperforms classical methods [40]. The key finding is that quantum annealing shows measurable advantages when energy landscapes exhibit high gradient variance (σ &gt; 0.3), indicating rugged landscapes with many local minima separated by tall, narrow barriers. In such landscapes, quantum tunnelling — the quantum mechanical phenomenon allowing a system to traverse energy barriers without classically "climbing" over them — provides a genuine physical mechanism for escaping local optima that trap classical thermal fluctuations [26, 29, 40].</p>
+<p><strong>The D-Wave scaling advantage.</strong> The most credible evidence for quantum advantage in approximate optimisation comes from Munoz-Bauza and Lidar (2025), published in Physical Review Letters [41]. Using D-Wave's Advantage processor with quantum annealing correction (QAC, creating ~1,300 error-suppressed logical qubits), the authors demonstrated that quantum annealing scales more favourably than parallel tempering with isoenergetic cluster moves (PT-ICM) — the best known classical heuristic — on a family of 2D spin-glass problems with high-precision interactions [41]. The advantage is in approximate optimisation (finding solutions within ≥1% of the optimal value), not in exact optimisation [41].</p>
+<p>However, the generalisability of this finding is contested. Researchers at EPFL (Mauron and Carleo, 2025) demonstrated that time-dependent variational Monte Carlo can match or surpass D-Wave's quantum annealers on systems up to 128 spins using polynomial classical resources [42]. Researchers at the Flatiron Institute (Tindall et al., 2025) achieved lower errors than D-Wave on selected instances using belief propagation [43]. These classical counterattacks illustrate a recurring pattern: quantum demonstrations on specialised benchmarks are rapidly matched by classical algorithmic innovation.</p>
+<p><strong>Structural conditions for heuristic value.</strong> Quantum annealing is most promising for problems with high energy landscape ruggedness, dense quadratic coupling (where quantum-inspired and quantum hardware operates in its native regime), and time-bounded decision contexts where finding a good solution quickly matters more than proving optimality [10, 11, 40]. Problems with sparse QUBO matrices are in the wrong regime for Ising machines — this is a fundamental mismatch, not a tuning issue (Cross-cutting principle 1) [10, 11].</p>
+<h3 id="14-five-theoretical-barriers-to-gate-based-quantum-optimization">1.4 — Five Theoretical Barriers to Gate-Based Quantum Optimization<a class="headerlink" href="#14-five-theoretical-barriers-to-gate-based-quantum-optimization" title="Permanent link">&para;</a></h3>
+<p>Gate-based quantum optimisation, primarily through QAOA, faces five well-characterised theoretical barriers that collectively explain why near-term quantum advantage for combinatorial optimisation remains elusive.</p>
+<p><strong>Barrier 1: Barren plateaus.</strong> As the number of qubits and circuit depth increase, the variational landscape of QAOA and other variational quantum algorithms becomes exponentially flat — cost function gradients vanish exponentially with system size [13, 14]. This phenomenon, established by McClean et al. (2018) and comprehensively reviewed by Larocca et al. in Nature Reviews Physics (2025), means that the classical optimiser steering quantum circuit parameters cannot distinguish between nearby parameter settings, stalling optimisation entirely [13, 14]. A January 2026 paper by Mao et al. (Tencent Quantum Laboratory) proved that QAOA-MaxCut suffers from barren plateaus for asymptotically all graphs: for Erdős-Rényi random graphs G(n, &frac12;), the dynamical Lie algebra (DLA) dimension scales as Θ(4ⁿ) with probability at least 1 - exp(-Ω(n)), implying loss function variance of O(&frac12;ⁿ) [44]. Applied to over 3,500 MQLib benchmark instances, at least 75% had DLA dimension exceeding 2¹²⁸ [44].</p>
+<p>The barren plateau problem is not merely an engineering obstacle. The Los Alamos team showed that the absence of barren plateaus is connected to the dequantisation of algorithms — when gradients are detectable, the algorithm may not perform better than classical counterparts [14]. This creates a fundamental dilemma: algorithms must be expressive enough to explore the relevant solution space but not so expressive that gradients vanish.</p>
+<p>Some mitigation strategies exist. The Grover-mixer variant (GM-QAOA) provably avoids barren plateaus for a broad class of optimisation problems by maintaining a maximal set of conserved quantities in its dynamical Lie algebra [45]. Fixed-Parameter-Count QAOA (FPC-QAOA) decouples circuit depth from the number of trainable parameters [46]. However, neither approach has demonstrated practical quantum advantage at scale.</p>
+<p><strong>Barrier 2: The Overlap Gap Property.</strong> For certain random combinatorial optimisation problems (notably random k-SAT, random graph colouring, and some sparse random Max-Cut instances), the Overlap Gap Property (OGP) implies that near-optimal solutions are isolated from one another in Hamming distance — there are no paths through solution space that maintain near-optimal quality [15]. This has rigorous consequences: any stable algorithm, including QAOA at bounded depth, cannot find solutions above a threshold quality for OGP-exhibiting instances [15]. The OGP is a property of the problem instance, not the algorithm, and it affects quantum and classical local-search methods alike.</p>
+<p><strong>Barrier 3: The noise–depth trade-off.</strong> Current NISQ devices suffer from gate errors (typically 0.1–1% for two-qubit gates), limited coherence times, and cross-talk [16, 17]. These noise sources accumulate with circuit depth, effectively limiting practical QAOA to shallow circuits (p ≤ 5–10 layers) [16, 17]. Wang et al. (2021) demonstrated that noise itself can induce barren plateaus even in circuits that would otherwise have trainable gradients, compounding the problem described in Barrier 1 [16]. The fundamental trade-off is clear: deeper circuits are needed for better approximation ratios, but deeper circuits are more corrupted by noise. Fault-tolerant quantum error correction would resolve this, but current hardware is far from the required thresholds at useful scale (see Barrier 5).</p>
+<p><strong>Barrier 4: Classical simulability at current scales.</strong> Medvidović and Cirac (2021) demonstrated that neural network quantum states can classically simulate QAOA circuits up to 54 qubits at 4 layers without requiring large-scale computational resources [18]. This result directly challenges the prospects for near-term quantum advantage: if classical methods can efficiently reproduce the outputs of QAOA at the scales accessible to current hardware, no computational advantage exists regardless of quantum hardware improvements within that scale regime [18].</p>
+<p><strong>Barrier 5: Absence of fault-tolerant hardware.</strong> Genuine quantum advantage for optimisation likely requires fault-tolerant quantum computing with thousands of error-corrected logical qubits [19, 20]. Current roadmaps target the first useful fault-tolerant systems around 2029–2033: IBM targets 200 logical qubits by 2029 (Starling) [19], Quantinuum aims for universal fault tolerance by 2030, and IonQ projects 8,000 logical qubits by 2029 [10, 20]. Even when achieved, the overhead of quantum error correction may limit practical applicability to problems where quantum speedups are substantial enough to overcome the gate-speed disadvantage [10]. For combinatorial optimisation, where the best theoretical speedup is generally quadratic (Grover), the crossover point remains uncertain.</p>
+<h3 id="15-the-lp-relaxation-gap-as-primary-predictor-of-milp-difficulty">1.5 — The LP Relaxation Gap as Primary Predictor of MILP Difficulty<a class="headerlink" href="#15-the-lp-relaxation-gap-as-primary-predictor-of-milp-difficulty" title="Permanent link">&para;</a></h3>
+<p>The tightness of the LP relaxation is the single most important practical determinant of whether a MILP instance is solvable quickly or will require prohibitive computation [2, 3, 21].</p>
+<p><strong>The mechanism.</strong> When integer constraints in a MILP are relaxed (allowing fractional values), the resulting LP relaxation is computationally easy and provides a bound on the optimal integer solution. The gap between this LP bound and the true integer optimum — the integrality gap — directly determines the efficiency of branch-and-bound [2, 3, 21, 24]. A tight relaxation (small gap) allows the solver to prune most of the search tree early, because LP bounds at each node are close to the integer optimum and many branches can be eliminated as suboptimal [2, 3, 21]. A weak relaxation (large gap) means the LP bound gives highly optimistic estimates, forcing the solver to explore an exponentially larger tree before it can prove optimality or near-optimality [2, 3, 21].</p>
+<p><strong>Evidence and practical significance.</strong> The significance of the LP relaxation gap is supported by decades of computational experience and is considered practitioner consensus in the MILP community [21, 22]. Experienced optimisation researchers converge on three primary MILP difficulty indicators: (1) the LP relaxation gap, (2) model symmetry, and (3) LP relaxation solve time [21, 22]. The form of the model typically has more impact than specific data instances — the same model solved weekly with different parameters tends to show consistent difficulty levels [22].</p>
+<p>The effect is dramatically illustrated by problem-specific examples. Vehicle Routing Problems with Time Windows (VRPTW) can exhibit sensitivity cliffs: a 20-node instance may solve in 20 seconds while a structurally similar 19-node instance exceeds one hour, because minor structural changes destroy properties that made the LP relaxation tight. The Markowitz portfolio model with cardinality constraints transforms from a millisecond QP (without cardinality) to a multi-hour MIQP (with cardinality) because the binary cardinality variables produce an extremely weak LP relaxation.</p>
+<p><strong>Strengthening weak relaxations.</strong> The cutting plane paradigm directly addresses weak relaxations by adding valid inequalities that tighten the LP bound without removing integer-feasible points [3, 24]. The Goemans-Williamson SDP relaxation for Max-Cut, achieving a 0.878-approximation ratio, exemplifies how a stronger relaxation paradigm (SDP rather than LP) can dramatically improve solution quality [30]. Within MILP, Gomory cuts, cover inequalities, clique cuts, and flow cuts are applied dynamically during branch-and-cut to tighten bounds [3].</p>
+<p><strong>Honest limitations.</strong> The LP relaxation gap is not a universal difficulty predictor. Several additional factors matter significantly [21, 22]:</p>
+<p><em>Symmetry:</em> Problems with many equivalent solutions (e.g., identical machines in scheduling) cause the solver to explore redundant branches, even when the LP relaxation is reasonably tight [22]. Symmetry-breaking constraints or orbital fixing can mitigate this.</p>
+<p><em>Constraint density and coefficient structure:</em> Coefficient correlation in knapsack problems significantly increases solving difficulty independently of the integrality gap [22]. The number of non-zero coefficients is a good predictor of LP relaxation solve time [22].</p>
+<p><em>Problem decomposability:</em> Problems with block-diagonal structure can be solved efficiently via decomposition (Dantzig-Wolfe, Benders) even when the monolithic LP relaxation is weak [32].</p>
+<p><em>Nonlinearity:</em> For mixed-integer nonlinear programs, the LP relaxation concept generalises to convex relaxations, but the gap between the convex relaxation and the global optimum is often much larger and harder to close.</p>
+<p>The LP relaxation gap is best understood as a necessary but not sufficient condition for tractability: a tight gap virtually guarantees efficient solving, but a loose gap does not guarantee intractability if other structural properties (decomposability, limited symmetry) are favourable [21, 22].</p>
+<h3 id="16-pre-estimating-tractability-the-five-minute-test">1.6 — Pre-Estimating Tractability: The Five-Minute Test<a class="headerlink" href="#16-pre-estimating-tractability-the-five-minute-test" title="Permanent link">&para;</a></h3>
+<p>Before committing to implementation, practitioners benefit from a rapid assessment of whether a problem instance is likely to be tractable. The following heuristic indicators — collectively forming a "Five-Minute Test" — synthesise the difficulty factors discussed in preceding sections.</p>
+<p><strong>Indicator 1: Problem class recognition.</strong> Some problem classes have known complexity signatures. Network flows, shortest paths, and assignment problems are polynomial-time solvable via TU structure. Standard MILP with tight formulations (set covering, facility location with well-designed cuts) is typically tractable at industrial scale [2, 3]. Quadratic assignment, vehicle routing with many constraints, and job-shop scheduling with hundreds of jobs are notoriously difficult and may require metaheuristics or decomposition.</p>
+<p><strong>Indicator 2: LP relaxation quality estimate.</strong> Solve the LP relaxation and compare the bound to a feasible integer solution (found by a simple heuristic). If the gap is &lt; 5%, the problem is likely tractable with modern MILP solvers. If &gt; 20%, expect difficulty and plan for cutting planes, decomposition, or heuristic approaches [2, 3, 21].</p>
+<p><strong>Indicator 3: Variable and constraint count.</strong> As a rough guide: continuous LP with millions of variables is routine; MILP with up to ~100,000 binary variables and tight LP relaxation is typically tractable; MILP with &gt; 1,000,000 binary variables requires decomposition or heuristics; dense QUBO with &gt; 10,000 variables is beyond native quantum annealing but within quantum-inspired hardware capability [10, 11, 12].</p>
+<p><strong>Indicator 4: Symmetry assessment.</strong> Check whether the problem has many interchangeable entities (identical machines, identical vehicles, interchangeable time slots). If so, expect symmetry-induced difficulty even with tight LP relaxations, and plan for symmetry-breaking techniques [22].</p>
+<p><strong>Indicator 5: Constraint structure.</strong> Are constraints predominantly linear equalities/inequalities (favours MILP), logical/combinatorial (favours CP), or are they dominated by "all-different" or sequencing constraints (strongly favours CP-SAT)? The choice of paradigm is often more impactful than the choice of solver within a paradigm [4, 5].</p>
+<p><strong>Complexity rules of thumb by problem type.</strong> The following table provides order-of-magnitude guidance — it is the author's consolidation of practitioner experience and should not be treated as rigorous complexity bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Problem type</th>
+<th>Typical tractable scale</th>
+<th>Key difficulty driver</th>
+<th>Recommended starting paradigm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LP / Network flow</td>
+<td>Millions of variables</td>
+<td>Constraint density</td>
+<td>LP / Network simplex [1, 2]</td>
+</tr>
+<tr>
+<td>Set covering / partitioning</td>
+<td>100,000+ binaries</td>
+<td>Column count</td>
+<td>MILP + column generation</td>
+</tr>
+<tr>
+<td>Facility location</td>
+<td>10,000+ binaries</td>
+<td>LP gap (usually tight)</td>
+<td>MILP [2, 3]</td>
+</tr>
+<tr>
+<td>Vehicle routing (CVRP)</td>
+<td>200–500 customers</td>
+<td>LP gap (weak), subtour elimination</td>
+<td>MILP + LNS or CP-SAT [4, 5]</td>
+</tr>
+<tr>
+<td>Job-shop scheduling</td>
+<td>50–100 jobs × 10 machines</td>
+<td>Disjunctive constraints</td>
+<td>CP-SAT or MILP + LNS [4, 5]</td>
+</tr>
+<tr>
+<td>Portfolio (cardinality)</td>
+<td>500 assets</td>
+<td>Weak MIQP relaxation</td>
+<td>MIQP + heuristics</td>
+</tr>
+<tr>
+<td>Dense QUBO</td>
+<td>100,000+ variables</td>
+<td>Energy landscape ruggedness</td>
+<td>Quantum-inspired hardware [10, 11]</td>
+</tr>
+<tr>
+<td>Sparse QUBO</td>
+<td>10,000+ variables</td>
+<td>Wrong regime for Ising machines</td>
+<td>MILP (avoid QUBO encoding) [10, 11]</td>
+</tr>
+</tbody>
+</table>
+<p><em>Author's assessment:</em> The table above represents a synthesis of evidence from the referenced literature and practical experience. Scale thresholds are approximate and solver-dependent; they reflect typical performance of leading solvers (Gurobi 11/12, CPLEX 22.1, CP-SAT) as of early 2026.</p>
+<hr />
+<h2 id="reference-list">Reference List<a class="headerlink" href="#reference-list" title="Permanent link">&para;</a></h2>
+<p>[1] Dantzig, G. B. "Maximization of a linear function of variables subject to linear inequalities." In: Koopmans, T. C. (ed.), Activity Analysis of Production and Allocation, Wiley, pp. 339–347, 1951 (work from 1947). https://dl.acm.org/doi/pdf/10.1145/87252.88081</p>
+<p>[2] Bixby, R. E. "A brief history of linear and mixed-integer programming computation." Documenta Mathematica, Extra Volume ISMP, 107–121, 2012. https://www.math.uni-bielefeld.de/documenta/vol-ismp/25_bixby-robert.pdf</p>
+<p>[3] Wolsey, L. A. et al. "Last fifty years of integer linear programming: A focus on recent practical advances." European Journal of Operational Research, 2024. https://www.sciencedirect.com/science/article/pii/S0377221724008877</p>
+<p>[4] Krupke, D. "The CP-SAT Primer." 2024. https://d-krupke.github.io/cpsat-primer</p>
+<p>[5] Ohrimenko, O., Stuckey, P. J. &amp; Codish, M. "Propagation via lazy clause generation." Constraints, 14(3), 357–391, 2009. https://link.springer.com/article/10.1007/s10601-008-9064-x</p>
+<p>[6] MiniZinc Challenge Results, 2018–2025. https://www.minizinc.org/challenge.html</p>
+<p>[7] Wikipedia. "Quantum complexity theory." Last updated January 2026. https://en.wikipedia.org/wiki/Quantum_complexity_theory</p>
+<p>[8] Watrous, J. "Quantum Computational Complexity." arXiv:0804.3401, 2008. https://arxiv.org/abs/0804.3401</p>
+<p>[9] Bennett, C. H., Bernstein, E., Brassard, G. &amp; Vazirani, U. "Strengths and weaknesses of quantum computing." SIAM Journal on Computing, 26(5), 1510–1523, 1997. https://epubs.siam.org/doi/10.1137/S0097539796300933</p>
+<p>[10] Quinton, F. A. et al. "Quantum annealing applications, challenges and limitations for optimisation problems compared to classical solvers." Scientific Reports, 15, 96220, 2025. https://www.nature.com/articles/s41598-025-96220-2</p>
+<p>[11] Blekos, K. et al. "A review on Quantum Approximate Optimization Algorithm and its variants." Physics Reports, 1068, 1–127, 2024. https://www.sciencedirect.com/science/article/pii/S0370157323003739</p>
+<p>[12] Krol, A. et al. "An optimization case study for solving a transport robot scheduling problem on quantum-hybrid and quantum-inspired hardware." Scientific Reports, 13, 18310, 2023. https://www.nature.com/articles/s41598-023-45368-2</p>
+<p>[13] Larocca, M. et al. "Barren plateaus in variational quantum computing." Nature Reviews Physics, 2025. DOI: 10.1038/s42254-025-00813-9. https://arxiv.org/abs/2405.00781</p>
+<p>[14] Phys.org. "Understanding quantum computing's most troubling problem—the barren plateau." June 12, 2025. https://phys.org/news/2025-06-quantum-problem-barren-plateau.html</p>
+<p>[15] Gamarnik, D. "The Overlap Gap Property: A Topological Barrier to Optimizing over Random Structures." Proceedings of the National Academy of Sciences, 118(41), 2021. https://arxiv.org/abs/2108.06049</p>
+<p>[16] Wang, S. et al. "Noise-induced barren plateaus in variational quantum algorithms." Nature Communications, 12, 6961, 2021. https://www.nature.com/articles/s41467-021-27045-6</p>
+<p>[17] Harrigan, M. P. et al. "Quantum approximate optimization of non-planar graph problems on a planar superconducting processor." Nature Physics, 17, 332–336, 2021. https://www.nature.com/articles/s41567-020-01105-y</p>
+<p>[18] Medvidović, M. &amp; Cirac, J. I. "Classical variational simulation of the Quantum Approximate Optimization Algorithm." npj Quantum Information, 7, article 101, 2021. https://www.nature.com/articles/s41534-021-00440-z</p>
+<p>[19] IBM Quantum. "Scaling for quantum advantage and beyond." IBM Quantum Blog, Quantum Developer Conference, 2025. https://www.ibm.com/quantum/blog</p>
+<p>[20] Quantum Computing Report. "Recap: D-Wave Qubits 2025 Conference." April 6, 2025. https://quantumcomputingreport.com/recap-d-wave-qubits-2025-conference/</p>
+<p>[21] Gurobi Optimization. "Mixed-Integer Programming (MIP/MILP) – A Primer on the Basics." 2026. https://www.gurobi.com/resources/mixed-integer-programming-mip-a-primer-on-the-basics/</p>
+<p>[22] Hill, R. R. &amp; Reilly, C. H. "The effects of coefficient correlation structure in two-dimensional knapsack problems on solution procedure performance." Management Science, 46(2), 302–317, 2000. https://pubsonline.informs.org/doi/10.1287/mnsc.46.2.302.11930. See also: ResearchGate discussion "How to measure the difficulty of a MILP problem?" https://www.researchgate.net/post/How_to_measure_the_difficulty_of_a_Mixed-Linear_Integer_Programming_MILP_problem</p>
+<p>[23] Williamson, D. P. &amp; Shmoys, D. B. "The Design of Approximation Algorithms." Cambridge University Press, 2011. https://www.designofapproxalgs.com/</p>
+<p>[24] Wikipedia. "Linear programming relaxation." Last updated December 2025. https://en.wikipedia.org/wiki/Linear_programming_relaxation</p>
+<p>[25] Lucas, A. "Ising formulations of many NP problems." Frontiers in Physics, 2, article 5, 2014. https://www.frontiersin.org/articles/10.3389/fphy.2014.00005/full</p>
+<p>[26] Kadowaki, T. &amp; Nishimori, H. "Quantum annealing in the transverse Ising model." Physical Review E, 58, 5355, 1998. https://journals.aps.org/pre/abstract/10.1103/PhysRevE.58.5355</p>
+<p>[27] Ohrimenko, O., Stuckey, P. J. &amp; Codish, M. "Propagation via lazy clause generation." Constraints, 14(3), 357–391, 2009. https://link.springer.com/article/10.1007/s10601-008-9064-x</p>
+<p>[28] Farhi, E., Goldstone, J. &amp; Gutmann, S. "A Quantum Approximate Optimization Algorithm." arXiv:1411.4028, 2014. https://arxiv.org/abs/1411.4028</p>
+<p>[29] Albash, T. &amp; Lidar, D. A. "Adiabatic quantum computation." Reviews of Modern Physics, 90, 015002, 2018. https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.90.015002</p>
+<p>[30] Goemans, M. X. &amp; Williamson, D. P. "Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming." Journal of the ACM, 42(6), 1115–1145, 1995. https://dl.acm.org/doi/10.1145/227683.227684</p>
+<p>[31] SolverMax Blog. "Solver performance: 1989 vs 2024." 2024. https://solvermax.com/blog/solver-performance-1989-vs-2024</p>
+<p>[32] Hooker, J. N. &amp; Ottosson, G. "Logic-based Benders decomposition." Mathematical Programming, 96(1), 33–60, 2003. https://link.springer.com/article/10.1007/s10107-003-0375-9</p>
+<p>[33] D-Wave Press Release. "D-Wave Introduces New Hybrid Quantum Solver at Qubits 2024." September 2024. https://www.dwavequantum.com/company/newsroom/press-release/</p>
+<p>[34] D-Wave Documentation. "Leap Service's Hybrid Solvers." https://docs.dwavequantum.com/en/latest/industrial_optimization/leap_hybrid.html</p>
+<p>[35] Quantagonia. "Solving QUBOs to Proven Optimality." Technical blog series, 2022–2025. https://www.quantagonia.com/blog</p>
+<p>[36] Cenikj, G. et al. "Landscape features in single-objective continuous optimization: Have we hit a wall in algorithm selection generalization?" Swarm and Evolutionary Computation, 2025. https://www.sciencedirect.com/journal/swarm-and-evolutionary-computation</p>
+<p>[37] Kerschke, P. et al. "Automated Algorithm Selection: Survey and Perspectives." Evolutionary Computation, 27(1), 3–45, 2019. MIT Press. https://direct.mit.edu/evco/article/27/&#8531;/1083/Automated-Algorithm-Selection-Survey-and</p>
+<p>[38] Raz, R. &amp; Tal, A. "Oracle Separation of BQP and PH." Proceedings of the 51<sup>st</sup> Annual ACM SIGACT Symposium on Theory of Computing, 2019. https://arxiv.org/abs/1820.00457</p>
+<p>[39] King, A. D. et al. "Beyond-classical computation in quantum simulation." Science, 388, 199–204, 2025. https://www.science.org/doi/10.1126/science.ado6285</p>
+<p>[40] Muramatsu, S. et al. "When Does Quantum Annealing Outperform Classical Methods? A Gradient Variance Framework." arXiv:2602.16875, February 2026. https://arxiv.org/abs/2602.16875</p>
+<p>[41] Munoz-Bauza, H. &amp; Lidar, D. A. "Scaling Advantage in Approximate Optimization with Quantum Annealing." Physical Review Letters, 2025. https://arxiv.org/abs/2401.07184</p>
+<p>[42] Mauron, L. &amp; Carleo, G. "Time-dependent variational Monte Carlo simulation of quantum annealing in spin glass models." arXiv:2503.08247, 2025. https://arxiv.org/abs/2503.08247</p>
+<p>[43] Tindall, J. et al. "Classical approach demonstrably outperforms quantum annealing on spin glass problems." arXiv:2503.05693, 2025. https://arxiv.org/abs/2503.05693</p>
+<p>[44] Mao, R. et al. "QAOA-MaxCut has barren plateaus for almost all graphs." arXiv:2512.24577, January 2026. https://arxiv.org/abs/2512.24577</p>
+<p>[45] Tsvelikhovskiy, B. et al. "Provable avoidance of barren plateaus for the Quantum Approximate Optimization Algorithm." arXiv:2509.10424, 2025. https://arxiv.org/abs/2509.10424</p>
+<p>[46] Gonciulea, A. et al. "Fixed-Parameter-Count QAOA." arXiv:2512.21181, 2025. https://arxiv.org/abs/2512.21181</p>
+<hr />
+<p><em>End of Part 1 — Mathematical Foundations &amp; Complexity Theory</em>
+<em>Total scope: 6 questions answered (1.1–1.6), addressing the theoretical underpinnings and limits governing all subsequent Parts.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Mark Thienpont — delaware
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1144 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An integrated report series covering 61 questions across quantum, quantum-inspired, and classical combinatorial optimization.">
+      
+      
+        <meta name="author" content="Mark Thienpont">
+      
+      
+      
+        <link rel="prev" href="../Part7_Scaling_Decomposition/">
+      
+      
+        <link rel="next" href="../Part9_Communication_Strategy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Part 8 — The Quantum Optimization Ecosystem - Quantum & Classical Combinatorial Optimization</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-8-the-quantum-optimization-ecosystem" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Quantum &amp; Classical Combinatorial Optimization" class="md-header__button md-logo" aria-label="Quantum & Classical Combinatorial Optimization" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.36 2.64c1.64 0 3 1.36 3 3 0 1.65-1.36 3-3 3-1.65 0-3-1.35-3-3 0-.3.05-.58.14-.84-1.07-.51-2.25-.8-3.5-.8a8 8 0 0 0-8 8l.04.84-1.99.21L2 12A10 10 0 0 1 12 2c1.69 0 3.28.42 4.67 1.16.49-.33 1.07-.52 1.69-.52m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1c.56 0 1-.45 1-1 0-.56-.44-1-1-1M5.64 15.36c1.65 0 3 1.35 3 3 0 .3-.05.58-.14.84 1.07.51 2.25.8 3.5.8a8 8 0 0 0 8-8l-.04-.84 1.99-.21L22 12a10 10 0 0 1-10 10c-1.69 0-3.28-.42-4.67-1.16-.49.33-1.07.52-1.69.52-1.64 0-3-1.36-3-3 0-1.65 1.36-3 3-3m0 2c-.56 0-1 .45-1 1 0 .56.44 1 1 1a1 1 0 0 0 1-1 1 1 0 0 0-1-1M12 8a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum & Classical Combinatorial Optimization
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 8 — The Quantum Optimization Ecosystem
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Global_Summary/" class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../Part1_Mathematical_Foundations/" class="md-tabs__link">
+          
+  
+  
+  Part Reports
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Quantum &amp; Classical Combinatorial Optimization" class="md-nav__button md-logo" aria-label="Quantum & Classical Combinatorial Optimization" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.36 2.64c1.64 0 3 1.36 3 3 0 1.65-1.36 3-3 3-1.65 0-3-1.35-3-3 0-.3.05-.58.14-.84-1.07-.51-2.25-.8-3.5-.8a8 8 0 0 0-8 8l.04.84-1.99.21L2 12A10 10 0 0 1 12 2c1.69 0 3.28.42 4.67 1.16.49-.33 1.07-.52 1.69-.52m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1c.56 0 1-.45 1-1 0-.56-.44-1-1-1M5.64 15.36c1.65 0 3 1.35 3 3 0 .3-.05.58-.14.84 1.07.51 2.25.8 3.5.8a8 8 0 0 0 8-8l-.04-.84 1.99-.21L22 12a10 10 0 0 1-10 10c-1.69 0-3.28-.42-4.67-1.16-.49.33-1.07.52-1.69.52-1.64 0-3-1.36-3-3 0-1.65 1.36-3 3-3m0 2c-.56 0-1 .45-1 1 0 .56.44 1 1 1a1 1 0 0 0 1-1 1 1 0 0 0-1-1M12 8a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4"/></svg>
+
+    </a>
+    Quantum & Classical Combinatorial Optimization
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Global_Summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Global Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part1_Mathematical_Foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — Mathematical Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part2_Problem_Formulation_Encoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — Problem Formulation & Encoding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part3_QUBO_Preprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — QUBO Preprocessing & Matrix Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part4_The_Solver_Landscape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 — The Solver Landscape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part5_Benchmarking_Methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 — Benchmarking Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part7_Scaling_Decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7 — Scaling & Decomposition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 8 — The Quantum Optimization Ecosystem
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 8 — The Quantum Optimization Ecosystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terminology-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminology List
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Text
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Text">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#8a-landscape-and-actors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8A — Landscape and Actors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8b-production-reality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8B — Production Reality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8c-maturity-and-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8C — Maturity and Timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference List
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Part9_Communication_Strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 9 — Content & Communication Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table of Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terminology-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminology List
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Text
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Text">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#8a-landscape-and-actors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8A — Landscape and Actors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8b-production-reality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8B — Production Reality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8c-maturity-and-timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8C — Maturity and Timing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference List
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-8-the-quantum-optimization-ecosystem">Part 8 — The Quantum Optimization Ecosystem<a class="headerlink" href="#part-8-the-quantum-optimization-ecosystem" title="Permanent link">&para;</a></h1>
+<p><strong>Quantum &amp; Classical Combinatorial Optimization — Integrated Report Series</strong></p>
+<p><strong>Author:</strong> Mark Thienpont
+<strong>Date:</strong> March 2026
+<strong>Scope:</strong> Who is active in quantum optimisation, what have they achieved, and what is genuinely in production — covering the European landscape, consultancy positioning, production reality, Japan's disproportionate role, and maturity timing.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Executive Summary</li>
+<li>Terminology List</li>
+<li>Main Text</li>
+<li>8A — Landscape and Actors<ul>
+<li>8A.1 — The European Quantum Optimization Landscape</li>
+<li>8A.2 — Consultancies with Confirmed Local Quantum Optimization Engagements</li>
+</ul>
+</li>
+<li>8B — Production Reality<ul>
+<li>8B.1 — Genuine Production Deployments: Strict Criteria Inventory</li>
+<li>8B.2 — Why Most Announcements Remain Pilots, and Japan's Disproportionate Representation</li>
+<li>8B.3 — Source of Business Value in Confirmed Production Cases</li>
+</ul>
+</li>
+<li>8C — Maturity and Timing<ul>
+<li>8C.1 — Analyst Consensus on Broader Commercial Adoption</li>
+<li>8C.2 — Honest Maturity Assessment: 2025–2026 vs 2027–2030</li>
+</ul>
+</li>
+<li>Reference List</li>
+</ol>
+<hr />
+<h2 id="executive-summary">Executive Summary<a class="headerlink" href="#executive-summary" title="Permanent link">&para;</a></h2>
+<p>This report surveys the quantum optimisation ecosystem as of early 2026, focusing on who has actually achieved production deployment versus who remains at the pilot stage, with particular attention to the European landscape relevant to delaware's consulting practice.</p>
+<p>The production reality is stark: only about a dozen organisations worldwide run quantum or quantum-inspired applications in genuine production [1, 2]. Every confirmed case solves combinatorial optimisation — scheduling, routing, sequencing, resource allocation — not simulation or machine learning [1]. D-Wave quantum annealing accounts for the majority of true quantum hardware deployments (Ford Otosan, NTT DOCOMO, Pattison Food Group, SavantX/Port of Los Angeles), while Fujitsu Digital Annealer and NEC Vector Annealing dominate the quantum-inspired category (Toyota Tsutsumi, NEC Fielding, Nitori) [1, 2, 3]. Gate-based quantum computing (IBM, IonQ, Rigetti, Google) has zero confirmed production deployments for optimisation [1, 4].</p>
+<p>Japan is disproportionately represented among production adopters, reflecting both cultural willingness to adopt emerging technology and strong domestic quantum-inspired vendors [1, 2]. Toshiba SQBM+, despite being the most widely distributed quantum-inspired product (AWS Marketplace, Azure Marketplace, Strangeworks), has no named production reference customer after four years of commercial availability — the widest gap between product readiness and verified adoption in the market [1].</p>
+<p>The analyst consensus is cautiously optimistic: McKinsey projects a <span class="arithmatex">\(28B–\)</span>72B quantum technology market by 2035, BCG identifies <span class="arithmatex">\(450B–\)</span>850B economic value by 2040, but Gartner excluded quantum from its 2025 Top 10 Strategic Trends, and IBM's Quantum Readiness Index shows an average global score of only 28/100 [5, 6, 7, 8, 9]. The honest assessment is that quantum-inspired technology is production-ready today for dense combinatorial optimisation, while genuine quantum advantage for broader optimisation remains a 2030+ proposition.</p>
+<hr />
+<h2 id="terminology-list">Terminology List<a class="headerlink" href="#terminology-list" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Production deployment</strong></td>
+<td>An application running in a live business process, making real decisions, not described as pilot/PoC/experiment, with evidence from SEC filing, press release, or independent verification [1].</td>
+</tr>
+<tr>
+<td><strong>Pilot / PoC</strong></td>
+<td>A demonstration, experiment, or proof of concept that does not run in a live operational process [1].</td>
+</tr>
+<tr>
+<td><strong>Quantum Readiness Index</strong></td>
+<td>IBM's assessment of organisational readiness for quantum computing; 2025 global average: 28/100 [9].</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="main-text">Main Text<a class="headerlink" href="#main-text" title="Permanent link">&para;</a></h2>
+<h3 id="8a-landscape-and-actors">8A — Landscape and Actors<a class="headerlink" href="#8a-landscape-and-actors" title="Permanent link">&para;</a></h3>
+<h4 id="8a1-the-european-quantum-optimization-landscape">8A.1 — The European Quantum Optimization Landscape<a class="headerlink" href="#8a1-the-european-quantum-optimization-landscape" title="Permanent link">&para;</a></h4>
+<p>The European quantum optimisation landscape varies significantly by country in terms of investment, actors, and strategic emphasis [10, 11, 12, 13].</p>
+<p><strong>France.</strong> France has the strongest quantum computing startup ecosystem in continental Europe. PASQAL (Paris, neutral-atom QPU, $300M+ total funding, 275+ employees) is the leading European quantum hardware company [10]. Atos/Eviden provides the Qaptiva quantum simulation platform and consulting services. Alice &amp; Bob (superconducting cat qubits) focuses on error correction. France's national quantum plan allocated €1.8B over 5 years (2021–2025). For optimisation specifically, PASQAL's MIS solver library has been applied to 5G network deployment, satellite scheduling (Thales), and EV charging planning (EDF) [10, 14].</p>
+<p><strong>Germany.</strong> Germany has the broadest academic quantum optimisation research base. KIT's ProvideQ/QuSol project (BMBF-funded, €1M+ with Infineon) is the most advanced academic meta-solver [15, 16]. Quantagonia (Munich) provides the HybridSolver for MIP-format quantum integration. Fraunhofer institutes (IAO, IAIS, IOSB) run applied quantum projects across industries. The German Aerospace Center (DLR) operates a quantum computing research division. PlanQK (BMWK-funded) provides a marketplace for quantum algorithms. Jülich Supercomputing Centre hosts PASQAL QPUs. Germany's national quantum investment: €3B+ (largest in Europe) [11, 12, 15].</p>
+<p><strong>Belgium.</strong> Belgium's quantum landscape is nascent but growing. imec (Leuven) conducts quantum hardware research. VUB and KU Leuven have academic quantum groups. EnergyVille (Genk) explores quantum applications for energy optimisation. No Belgian company has a confirmed production quantum optimisation deployment. For delaware's positioning: Belgium is a consumer of quantum services rather than a producer, making partnerships with French (PASQAL), German (Quantagonia), and platform vendors (D-Wave, Fujitsu, Toshiba) the natural path [11].</p>
+<p><strong>Netherlands.</strong> QuTech (Delft) is a leading quantum research centre (academic, not applied optimisation). Quantum Inspire provides cloud access to various quantum backends. TNO explores quantum applications for logistics and defence. No confirmed production optimisation deployments [11].</p>
+<p><strong>United Kingdom.</strong> The UK has invested £2.5B+ in its National Quantum Technologies Programme. Quantinuum (Cambridge) is the leading gate-based quantum company globally by hardware quality. Oxford Quantum Circuits provides superconducting QPUs. Riverlane focuses on quantum error correction. For optimisation, the UK is primarily a quantum hardware producer rather than an applied optimisation hub [11, 13].</p>
+<p><strong>Luxembourg.</strong> The Luxembourg National Research Fund (FNR) has small-scale quantum grants. The Luxembourg Institute of Science and Technology (LIST) has emerging quantum interests. Minimal quantum optimisation activity; no confirmed deployments [11].</p>
+<h4 id="8a2-consultancies-with-confirmed-local-quantum-optimization-engagements">8A.2 — Consultancies with Confirmed Local Quantum Optimization Engagements<a class="headerlink" href="#8a2-consultancies-with-confirmed-local-quantum-optimization-engagements" title="Permanent link">&para;</a></h4>
+<p>The consultancy landscape for quantum optimisation in Europe distinguishes between firms with confirmed local engagements and those with only global capabilities [1, 7, 12].</p>
+<p><strong>Confirmed local European engagements.</strong> Atos/Eviden (France) has the deepest European quantum practice, with Qaptiva integration services and projects with EDF, Airbus, and Total. T-Systems (Germany) is a confirmed Quantagonia deployment partner with production-deployed HybridSolver capabilities. Adesso (Germany) is another confirmed Quantagonia partner. Reply (Italy/Germany) has a quantum computing practice with published case studies using D-Wave for logistics optimisation.</p>
+<p><strong>Global capabilities, local presence unclear.</strong> Accenture, Deloitte, Capgemini, IBM Consulting, and McKinsey all maintain quantum computing practices globally, but the extent of their local European quantum optimisation engagements (as opposed to strategy advisory) is difficult to verify from public sources [1, 7]. BCG has published extensively on quantum market sizing but disclosed client engagements are primarily in the US and Asia [6].</p>
+<p><strong>delaware's positioning opportunity.</strong> The European quantum optimisation consulting landscape has a clear gap: most consultancies offer quantum strategy advisory or generic PoC development, but few provide the specific combination of (a) deep operations research expertise, (b) practical quantum-inspired solver integration, and &copy; honest assessment of where quantum adds genuine value versus classical alternatives. delaware's OR-first positioning — leading with classical optimisation and integrating quantum-inspired technology where it demonstrably improves outcomes — is differentiated from the "quantum-first" positioning of most competitors.</p>
+<h3 id="8b-production-reality">8B — Production Reality<a class="headerlink" href="#8b-production-reality" title="Permanent link">&para;</a></h3>
+<h4 id="8b1-genuine-production-deployments-strict-criteria-inventory">8B.1 — Genuine Production Deployments: Strict Criteria Inventory<a class="headerlink" href="#8b1-genuine-production-deployments-strict-criteria-inventory" title="Permanent link">&para;</a></h4>
+<p>Applying strict criteria — running in a live business process, making real decisions, evidence from SEC filing/press release/independent verification — yields approximately twelve confirmed production deployments worldwide [1, 2, 3].</p>
+<p><strong>Quantum hardware (D-Wave quantum annealing) — 4 confirmed:</strong></p>
+<p><em>Ford Otosan (Turkey):</em> Vehicle production sequencing for 1,500+ Ford Transit variants. Scheduling time reduced from 30 minutes to under 5 minutes (83% improvement). Confirmed via SEC filing [1, 3].</p>
+<p><em>NTT DOCOMO (Japan):</em> Mobile network signal optimisation across 90+ million subscribers. 15% reduction in paging signals; processing reduced from 27 hours to 40 seconds. Confirmed via D-Wave press release and Qubits 2025 conference [1, 3].</p>
+<p><em>Pattison Food Group (Canada):</em> Weekly driver scheduling for 500+ delivery drivers. Manual effort reduced from 80 person-hours to ~15 hours (80% reduction). Explicitly labelled "Quantum in Production" [1, 3].</p>
+<p><em>SavantX / Fenix Marine Services (Port of Los Angeles, USA):</em> Continuous cargo handling, truck scheduling, and crane operations optimisation. QPU called every ~10 seconds during two shifts daily. Independently verified by Quantum Computing Report. Caveat: classical optimisation may have achieved comparable results [1, 2, 3].</p>
+<p><strong>Quantum-inspired — 4+ confirmed:</strong></p>
+<p><em>NEC Fielding (Japan):</em> Maintenance parts delivery planning across Tokyo. Planning time reduced from 2 hours to 12 minutes. 30% expected cost reduction. NEC Vector Annealing. Operational since October 2022 [1, 2].</p>
+<p><em>Toyota Motor Corporation, Tsutsumi Plant (Japan):</em> Production sequencing using Fujitsu Digital Annealer. Confirmed via Fujitsu/Toyota Systems joint press release [1, 2].</p>
+<p><em>Nitori (Japan):</em> Last-mile delivery optimisation for Japan's largest home furnishings chain. Fujitsu Digital Annealer. Confirmed via Fujitsu press release January 2024 [1, 17].</p>
+<p><em>MELCO Investments (Japan):</em> Stock portfolio optimisation using Fujitsu Digital Annealer. Language strongly implies active production use [1].</p>
+<p><strong>Gate-based quantum — 1 narrow use case:</strong></p>
+<p><em>Quantinuum Quantum Origin:</em> Quantum random number generation for cryptographic seed production. Integrated by Wells Fargo, Honeywell, Fornetix, Keyfactor, and others. NIST SP 800-90B validated April 2025. Not an optimisation deployment [1, 4].</p>
+<h4 id="8b2-why-most-announcements-remain-pilots-and-japans-disproportionate-representation">8B.2 — Why Most Announcements Remain Pilots, and Japan's Disproportionate Representation<a class="headerlink" href="#8b2-why-most-announcements-remain-pilots-and-japans-disproportionate-representation" title="Permanent link">&para;</a></h4>
+<p><strong>Why most announcements remain pilots.</strong> The research identified a pattern where for every confirmed production deployment, there are dozens of high-profile announcements describing pilots or PoCs [1]. Volkswagen's celebrated quantum traffic routing (2019 Lisbon, 9 buses) was explicitly a pilot with no subsequent production deployment [1]. BBVA describes its quantum work as "still in an exploratory phase." CaixaBank's D-Wave PoC was explicitly labelled as working "towards" production [1]. The barriers to production are: (a) QUBO encoding overhead makes most problems worse, not better, than classical formulation (Cross-cutting principle 2), (b) QPU capacity limits practical problem sizes, &copy; the hybrid solver's classical components provide most of the value, and (d) enterprise IT integration of quantum workflows is immature [1, 2].</p>
+<p><strong>Japan's disproportionate representation.</strong> Four of the twelve confirmed production deployments are in Japan (NTT DOCOMO, NEC Fielding, Toyota, Nitori), and three of the four use quantum-inspired rather than quantum hardware [1, 2]. Three factors explain Japan's over-representation: (a) cultural factors — Japanese manufacturing's kaizen philosophy favours incremental technology adoption and long-term vendor partnerships, (b) domestic vendor ecosystem — Fujitsu, Toshiba, and NEC are all headquartered in Japan with strong domestic sales relationships, and &copy; government support — Japan's quantum strategy explicitly includes quantum-inspired technology as a near-term industrial priority [1, 2].</p>
+<p><strong>Common traits of successful production adopters.</strong> The organisations that crossed from pilot to production share: (1) targeting well-defined combinatorial optimisation problems (not general AI or simulation), (2) using hybrid quantum-classical approaches (not bare QPU), (3) choosing problems where even incremental improvement delivers measurable business value, and (4) having dedicated internal teams with both OR and quantum expertise [1, 2].</p>
+<h4 id="8b3-source-of-business-value-in-confirmed-production-cases">8B.3 — Source of Business Value in Confirmed Production Cases<a class="headerlink" href="#8b3-source-of-business-value-in-confirmed-production-cases" title="Permanent link">&para;</a></h4>
+<p>Even in confirmed production deployments, the question of whether business value comes from quantum speedup or other factors remains open [1, 2].</p>
+<p><strong>Speed of implementation.</strong> QUBO formulation is often simpler than building a full MILP model with cuts, heuristics, and decomposition. For organisations without deep OR expertise, the QUBO approach plus D-Wave Hybrid can produce a good-enough solution faster than developing a classical solver pipeline from scratch [1, 2].</p>
+<p><strong>Ease of formulation.</strong> The "encode everything as QUBO penalties" approach, while mathematically suboptimal, is conceptually simpler than formulating tight LP relaxations with problem-specific cuts [1, 2].</p>
+<p><strong>Large-scale combinatorial space exploration.</strong> Quantum-inspired hardware excels at rapidly exploring dense combinatorial spaces. For problems like Toyota's production sequencing (millions of feasible sequences), the hardware's parallel evaluation of candidate solutions provides genuine value [1, 2].</p>
+<p><strong>Not from proven quantum speedup.</strong> The Quantum Computing Report's independent analysis of the Port of Los Angeles deployment cautioned that "classical optimization may have achieved comparable results" [2]. Geißler et al. (2025) showed Gurobi solved all portfolio instances optimally in seconds, while quantum approaches struggled [18]. The honest assessment: current business value comes from deployment speed, formulation simplicity, and combinatorial scale, not from demonstrated quantum computational advantage.</p>
+<h3 id="8c-maturity-and-timing">8C — Maturity and Timing<a class="headerlink" href="#8c-maturity-and-timing" title="Permanent link">&para;</a></h3>
+<h4 id="8c1-analyst-consensus-on-broader-commercial-adoption">8C.1 — Analyst Consensus on Broader Commercial Adoption<a class="headerlink" href="#8c1-analyst-consensus-on-broader-commercial-adoption" title="Permanent link">&para;</a></h4>
+<p>The major analyst houses converge on a cautiously optimistic timeline [5, 6, 7, 8, 9].</p>
+<p>McKinsey (2025) reported total quantum technology revenue reached <span class="arithmatex">\(650M–\)</span>750M in 2024, expected to surpass $1B in 2025, with a projected <span class="arithmatex">\(28B–\)</span>72B market by 2035 [5]. This was the "first time" McKinsey observed a shift from development to deployment [5].</p>
+<p>BCG (2024) identified 100+ active PoCs among Fortune 500 companies worth ~$300M total, projecting <span class="arithmatex">\(450B–\)</span>850B economic value by 2040 [6].</p>
+<p>Forrester initially stated gate-based quantum would "remain experimental for 10–15 years" but updated in 2026 to say "practical business uses are likely to emerge by 2030 — much earlier than anticipated" [7].</p>
+<p>Gartner (2024–2025) excluded quantum from its Top 10 Strategic Technology Trends for 2025, calling it "not expected to be very actionable in 2024 or the immediate years after" [8].</p>
+<p>IBM's Quantum Readiness Index (2025) showed an average global score of 28/100 across 750 C-suite executives, with 61% citing inadequate quantum skills and only 27% expecting their own organisations to use quantum by 2030 [9].</p>
+<p>D-Wave reported record Q1 2025 revenue of $15M (509% YoY growth), standing alone among quantum companies with production revenue from end-user applications [3]. Notably, Zapata Computing — a prominent quantum software startup — ceased operations entirely in 2024, underscoring the sector's commercial fragility [1].</p>
+<h4 id="8c2-honest-maturity-assessment-20252026-vs-20272030">8C.2 — Honest Maturity Assessment: 2025–2026 vs 2027–2030<a class="headerlink" href="#8c2-honest-maturity-assessment-20252026-vs-20272030" title="Permanent link">&para;</a></h4>
+<p><strong>What is production-ready today (2025–2026).</strong> Quantum-inspired hardware (Fujitsu DA, Toshiba SQBM+) is production-ready for dense QUBO-native combinatorial optimisation. D-Wave hybrid/Stride is production-ready for routing, scheduling, and assignment via structured variables. Classical solvers (Gurobi, CP-SAT) remain the default for constrained optimisation with provable optimality. The practical posture: use classical solvers as the production workhorse, deploy quantum-inspired for large-scale dense QUBO where time-bounded heuristic solutions are acceptable, and monitor quantum developments (Cross-cutting principle 8) [1, 2, 3].</p>
+<p><strong>What requires 2027–2030.</strong> Genuine quantum advantage for practical optimisation beyond crafted benchmarks. Fault-tolerant gate-based quantum optimisation (IBM targets 200 logical qubits by 2029; Quantinuum aims for universal fault tolerance by 2030). Cross-paradigm auto-orchestration maturity. Broader enterprise adoption beyond the ~12 current production deployments [1, 4, 5, 6].</p>
+<p><strong>What requires 2030+.</strong> Thousands of error-corrected logical qubits enabling Grover-based speedups sufficient to overcome the gate-speed disadvantage. Quantum advantage on general constrained optimisation problems (not just QUBO/Ising). The fully autonomous cross-paradigm meta-solver [1, 4].</p>
+<hr />
+<h2 id="reference-list">Reference List<a class="headerlink" href="#reference-list" title="Permanent link">&para;</a></h2>
+<p>[1] Thienpont, M. "Quantum and Quantum-Inspired Computing in Production: A Comprehensive Inventory of Operationally Deployed Applications." Research compilation, March 2026. Note: This is the author's synthesis document; all specific claims cite original sources below.</p>
+<p>[2] Quantum Computing Report. "Quantum Lessons Learned at the Port of Los Angeles." 2023. https://quantumcomputingreport.com/quantum-lessons-learned-at-the-port-of-los-angeles/</p>
+<p>[3] D-Wave Quantum. "D-Wave Reports First Quarter 2025 Results." SEC Filing, 2025. https://ir.dwavequantum.com/</p>
+<p>[4] Quantinuum. "Quantum Origin Becomes First Software QRNG to Achieve NIST Validation." April 2025. https://www.quantinuum.com/news/quantum-origin-nist-validation</p>
+<p>[5] McKinsey &amp; Company. "The Year of Quantum: From concept to reality in 2025." Quantum Technology Monitor, 2025. https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/quantum-technology-monitor</p>
+<p>[6] BCG. "Quantum Computing On Track to Create Up to $850 Billion of Economic Value By 2040." PR Newswire, 2024. https://www.bcg.com/publications/2024/quantum-computing-value-creation</p>
+<p>[7] Forrester. "Practical Quantum Computing By 2030 Is Likely." 2026. https://www.forrester.com/</p>
+<p>[8] Gartner. "Top 10 Strategic Technology Trends for 2025." 2024. https://www.gartner.com/en/articles/gartner-top-10-strategic-technology-trends-for-2025</p>
+<p>[9] IBM. "Quantum Readiness Index 2025." IBM Institute for Business Value, 2025. https://www.ibm.com/thought-leadership/institute-business-value/report/quantum-readiness</p>
+<p>[10] PASQAL. "Pasqal Releases 2025 Roadmap." June 2025. https://www.pasqal.com/newsroom/pasqal-releases-2025-roadmap/</p>
+<p>[11] European Commission. "Strategic Research and Industry Agenda for Quantum Technologies." Quantum Flagship, 2024. https://qt.eu/</p>
+<p>[12] ProvideQ Toolbox. Eichhorn, D. et al. arXiv:2507.07649, July 2025. https://arxiv.org/abs/2507.07649</p>
+<p>[13] UK Research and Innovation. "National Quantum Technologies Programme." https://www.ukri.org/what-we-do/our-main-funds-and-areas-of-support/browse-our-areas-of-investment-and-support/quantum-technologies/</p>
+<p>[14] PASQAL. "Maximum Independent Set solver library." GitHub. https://github.com/pasqal-io/maximum-independent-set</p>
+<p>[15] QuSol Project. KIT, BMBF-funded (2025–2027). https://www.qusol.kit.edu/</p>
+<p>[16] Quantagonia. Product documentation. https://www.quantagonia.com</p>
+<p>[17] Fujitsu. "Fujitsu works with Nitori Group to optimize last mile deliveries with quantum-inspired technology." January 2024. https://www.fujitsu.com/global/about/resources/news/press-releases/2024/0123-01.html</p>
+<p>[18] Geißler, F. et al. "Quantum Portfolio Optimization: An Extensive Benchmark." arXiv:2509.17876, 2025. https://arxiv.org/abs/2509.17876</p>
+<hr />
+<p><em>End of Part 8 — The Quantum Optimization Ecosystem</em>
+<em>Total scope: 7 questions answered (8A.1–8A.2, 8B.1–8B.3, 8C.1–8C.2), covering who is active, what they have achieved, and what is genuinely in production.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Mark Thienpont — delaware
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
